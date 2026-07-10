@@ -1,0 +1,1193 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+body {
+    overflow-x: hidden;
+}
+#preloader {
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    position: fixed;
+    background-color: #888;
+    z-index: 105;    
+}
+#preloader::before {
+    content: "";
+    position: absolute;
+    top: calc(50% - 30px);
+    left: calc(50% - 30px);
+    border: 6px solid #e67118;
+    border-top-color: #fff;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: animate-preloader 1s linear infinite;
+}
+@keyframes animate-preloader {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+.back {
+    position: fixed;
+    background-color: #e67118;
+    color: #fff;
+    z-index: 104;
+    padding: 10px;
+    border-radius: 50%;
+    bottom: 50px;
+    right: 30px;
+    display: none;
+}
+.back a {
+    color: #fff;
+}
+/* Topbar Section */
+.topbar {
+    background-color: #fff;
+    padding: 19px 10px;
+    position: fixed;
+    width: 100%;
+    z-index: 3;
+}
+.topbar.topbackground {
+    background: #fff;
+    z-index: 102;
+    box-shadow: 1px 2px 10px #9c9b9b;
+}
+.container {
+    margin: 0px 120px;
+}
+.topbar .element  {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topbar .element .nav .toggle {
+    background-color: #4c4c4c;
+    width: 100%;
+    padding: 30px 0px;
+    position: absolute;
+    margin-top: 45px;
+    display: none;
+}
+.topbar .element .nav .toggle a {
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    background-color: #222;
+    padding: 10px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    position: absolute;
+    margin-top: -18px;
+    right: 30px;
+}
+.topbar .element .nav .lf ul li {
+    display: block;
+    z-index: 120px;
+    margin: 2px 5px;
+    padding: 5px 10px;
+}
+
+.topbar .element .nav .lf ul {
+    display: flex;
+    list-style: none;
+    color: #2a2a2a;
+    gap: 30px;
+}
+.topbar .element .nav .lf a {
+    color: #2a2a2a;
+    font-size: 18px;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: .5s ease-in-out;
+}
+.topbar .element .nav ul li a::before {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 1px;
+    background-color: #e67118;
+    margin-top: 30px;
+    transition: .5s ease-in-out;
+}
+.topbar .element .nav .lf ul li a:hover {
+    color: #e67118;
+}
+.topbar .element .nav .lf ul a:hover::before {
+    width: 70px;
+}
+.topbar .element .rt ul a {
+    color: #2a2a2a;
+    font-size: 18px;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+.topbar .element .rt ul {
+    display: flex;
+    list-style: none;
+    color: #2a2a2a;
+    gap: 30px;
+}
+.topbar .element .rt ul a:hover {
+    color: #e67118;
+}
+.topbar .element .rt .drop {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    background: #fff;
+    padding: 20px 10px;
+    width: 150px;
+    display: none;
+    z-index: 100;
+}
+.topbar .element .rt .drop li {
+    margin-top: 15px;
+}
+.topbar .element .rt .drop a:hover {
+    color: #e67118;
+    letter-spacing: 1px;
+    transition: .6s ease-in-out;
+}
+.topbar .element .rt .blog:hover .drop {
+    display: block;
+}
+.topbar .element .but {
+    text-decoration: none;
+    text-transform: capitalize;
+    font-size: 16px;
+    background-color: #e67118;
+    padding: 13px 25px;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 25px;
+    margin-right: 60px;
+}
+/* Background Section */
+.bg {
+    width: 100%;
+    height: 120vh;
+    background: url(../Image/h1_hero.jpg);
+    align-content: center;
+    position: relative;
+}
+.bg .text {
+    text-align: center !important;
+}
+.bg .text h3 {
+    font-size: 55px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.3;
+    margin-bottom: 70px;
+}
+.bg .text a {
+    border: 1px solid #2a2a2a;
+    color: #fff;
+    font-size: 18px;
+    background-color: #2a2a2a;
+    font-weight: 500;
+    padding: 25px 34px;
+    text-transform: capitalize;
+    text-decoration: none;
+    border-radius: 41px;
+}
+.bg .text h3 span {
+    text-decoration: underline;
+}
+.bg .text a:hover {
+    color: #2a2a2a;
+    border: 1px solid #2a2a2a;
+    background: none;
+    transition: .2s ease-in;
+}
+/* Project Section */
+.project .element {
+    display: flex;
+    padding: 120px 0px;
+
+}
+.project .element h4 {
+    font-size: 40px;
+    font-weight: 500;
+    color: #2a2a2a;
+    margin-bottom: 12px;
+}
+.project .element .numbers {
+    width: 100%;
+}
+.project .element .numbers h5 {
+    color: #e67118;
+    font-size: 50px;
+    margin-bottom: 12px;
+}
+.project .element .numbers p {
+    color: #132e43;
+    font-size: 22px;
+}
+.project .element .numbers .high {
+    display: flex;
+    gap: 85px;
+}
+.project .element .under {
+    width: 100%;
+    margin-top: 100px;
+}
+.project .element .under h6 {
+    color: #545454;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    margin-bottom: 50px;
+
+}
+.project .element .under a {
+    color: #fff;
+    background-color: #e67118;
+    padding: 20px 35px 16px 33px;
+    border-radius: 40px;
+    width: 25%;
+    height: 10%;
+    text-decoration: none;
+    text-transform: capitalize;
+}
+.project .element .under a:hover i {
+    margin-left: 3px;
+    transition: .4s ease-in-out;
+}
+/* Design Section */
+.design {
+    background-color: #fcf2eb;
+    height: 80vh;
+    width: 100%;
+}
+.design .element {
+    display: flex;
+}
+.design .element .left {
+    margin-top: 120px;
+}
+.design .element .left h3 {
+    font-size: 44px;
+    color: #2a2a2a;
+    margin-bottom: 12px;
+    width: 50%;
+}
+.design .element .left p {
+    color: #656565;
+    font-size: 18px;
+    margin-bottom: 50px;
+    padding-top: 20px;
+    line-height: 1.5;
+}
+.design .element .left a {
+    color: #e67118;
+    border: 2px solid #e67118;
+    border-radius: 40px;
+    padding: 14px 32px;
+    background: none;
+    text-transform: capitalize;
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    color: #e67118;
+}
+.design .element .left a:hover {
+    background-color: #e67118;
+    color: #fff;
+    border: 2px solid #e67118;
+    transition: .2s ease-in;
+}
+.design .element .right {
+    margin-right: 50px;
+}
+.design .element .right img {
+    height: 80vh;
+}
+/* Technology Section */
+.technology .element {
+    text-align: center;
+    margin: 130px 0px;
+}
+.technology .element h3 {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: #2a2a2a;
+    margin-bottom: 12px;
+}
+.technology .element p {
+    color: #656565;
+    font-size: 18px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+.technology .element .image {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+    margin-bottom: -2px;
+}
+.technology .element .image .insp {
+    width: inherit;
+    height: inherit;
+    margin-right: 30px;   
+}
+.technology .element .image .spo {
+    width: inherit;
+    height: inherit;
+    margin-right: 30px;
+}
+.technology .element .image .mono {
+    width: inherit;
+    height: inherit;
+    margin-right: 30px;
+}
+.technology .element .image .print {
+    width: inherit;
+    height: inherit;
+    margin-right: 30px;
+}
+.technology .element .image .sport {
+    width: inherit;
+    height: inherit;
+    margin-right: 30px;
+}
+/* Personal Section */
+.personal {
+    background-color: #f2f4f8;
+}
+.personal .element {
+    display: flex;
+}
+.personal .element .left img {
+    width: 700px;
+    height: 620px;
+}
+.personal .element .right {
+    padding: 30px 20px 20px 80px;
+}
+.personal .element .right h3 {
+    font-size: 44px;
+    color: #2a2a2a;
+    margin-bottom: 8px;
+}
+.personal .element .right h6 {
+    color: #545454;
+    font-size: 20px;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+.personal .element .right ul {
+    display: flex;
+    margin-bottom: 30px;
+}
+.personal .element .right ul li {
+    list-style: none;
+    margin-right: 5px;
+}
+.personal .element .right ul li i {
+    color: #212529;
+    font-size: 16px;
+}
+.personal .element .right p {
+    color: #545454;
+    font-size: 20px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+}
+.personal .element .right .under {
+    display: flex;
+    margin-bottom: 60px;
+}
+.personal .element .right .under .first {
+    margin-right: 50px;
+}
+.personal .element .right .under p {
+    font-size: 20px;
+    color: #545454;
+    margin-bottom: 7px;
+    text-transform: capitalize;
+}
+.personal .element .right .under span {
+    color: #e67118;
+    font-size: 20px;
+    margin-bottom: 22px;
+    text-transform: capitalize;
+}
+.personal .element .right a {
+    text-decoration: none;
+    text-transform: capitalize;
+    color: #fff;
+    background: #2a2a2a;
+    font-size: 18px;
+    margin-top: 32px;
+    border: 1px solid #2a2a2a;
+    padding: 18px 34px;
+    border-radius: 41px;
+    transition: .2s ease-in-out;
+}
+.personal .element .right a:hover {
+    border: 1px solid #2a2a2a;
+    background: none;
+    color: #2a2a2a;
+}
+.personal .element .right a:hover i {
+    margin-left: 3px;
+}
+/* Interior Section */
+.interior {
+    padding-top: 90px;
+    padding-bottom: 70px;
+}
+.interior .element h2 {
+    font-size: 40px;
+    color: #2a2a2a;
+    margin-bottom: 12px;
+}
+.interior .element .cate {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 3fr));
+    margin-top: 80px;
+    justify-content: space-between;
+}
+.interior .element .cate .home:hover a {
+    color: #e67118;
+}
+.interior .element .cate .party {
+    margin-top: 18px;
+}
+.interior .element .cate .party:hover a {
+    color: #e67118;
+}
+.interior .element .cate .office:hover a {
+    color: #e67118;
+}
+.interior .element .cate img {
+    margin-bottom: 26px;
+}
+.interior .element .cate h3 {
+    text-transform: capitalize;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+.interior .element .cate a {
+    color: #545454;
+    text-decoration: none;
+    transition: .2s ease-in;
+}
+.interior .element .cate p {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #6a6063;
+    line-height: 1.6;
+}
+/* Cust Section */
+.cust {
+    background-color: #f1c4a3;
+    padding: 120px 120px;
+}
+.cust .element .ang i {
+    color: rgba(26, 33, 61, 0.4);
+    font-size: 28px;
+}
+.cust .element .ang i:hover {
+    color: #1a213d;
+}
+.cust .element h2 {
+    font-size: 40px;
+    color: #2a2a2a;
+    text-align: center;
+    /* align-content: center; */
+    margin-bottom: 12px;
+    margin-top: -40px;
+}
+.cust .element .card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 3fr));
+    margin-top: 50px;
+}
+.cust .element .card .bril {
+    background-color: #fff;
+    padding: 50px 35px 40px;
+    width: 230px;
+}
+.cust .element .card .bril ul {
+    display: flex;
+    margin-bottom: 30px;
+}
+.cust .element .card .bril ul li {
+    list-style: none;
+    margin-right: 2px;
+}
+.cust .element .card .bril ul li i {
+    color: #e67118;
+}
+.cust .element .card .bril h4 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+.cust .element .card .bril h4 a {
+    text-decoration: none;
+    color: #2a2a2a;
+    transition: .2s ease-in;
+}
+.cust .element .card .bril h4 a:hover {
+    color: #e67118;
+}
+.cust .element .card .bril p {
+    color: #545454;
+    margin-bottom: 40px;
+    font-size: 18px;
+}
+.cust .element .card .bril span {
+    color: #545454;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+.cust .element .card .bril .bar {
+    font-size: 14px;
+    text-transform: capitalize;
+}
+.cust .element .card .bril .bar a {
+    text-decoration: none;
+    color: #2a2a2a;
+    transition: .2s ease-in;
+}
+.cust .element .card .bril .bar a:hover {
+    color: #e67118;
+}
+.cust .element .card .will {
+    background-color: #fff;
+    padding: 50px 35px 40px;
+    width: 230px;
+}
+.cust .element .card .will ul {
+    display: flex;
+    margin-bottom: 30px;
+}
+.cust .element .card .will ul li {
+    list-style: none;
+    margin-right: 2px;
+}
+.cust .element .card .will ul li i {
+    color: #e67118;
+}
+.cust .element .card .will h4 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+.cust .element .card .will h4 a {
+    text-decoration: none;
+    color: #2a2a2a;
+    transition: .2s ease-in;
+}
+.cust .element .card .will h4 a:hover {
+    color: #e67118;
+}
+.cust .element .card .will p {
+    color: #545454;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+.cust .element .card .will span {
+    color: #545454;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+.cust .element .card .will .bar {
+    font-size: 14px;
+    text-transform: capitalize;
+}
+.cust .element .card .will .bar a {
+    text-decoration: none;
+    color: #2a2a2a;
+    transition: .2s ease-in;
+}
+.cust .element .card .will .bar a:hover {
+    color: #e67118;
+}
+.cust .element .card .what {
+    background-color: #fff;
+    padding: 50px 35px 40px;
+    width: 230px;
+}
+.cust .element .card .what ul {
+    display: flex;
+    margin-bottom: 30px;
+}
+.cust .element .card .what ul li {
+    list-style: none;
+    margin-right: 2px;
+}
+.cust .element .card .what ul li i {
+    color: #e67118;
+}
+.cust .element .card .what h4 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+.cust .element .card .what h4 a {
+    text-decoration: none;
+    color: #2a2a2a;
+    transition: .2s ease-in;
+}
+.cust .element .card .what h4 a:hover {
+    color: #e67118;
+}
+.cust .element .card .what p {
+    color: #545454;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+.cust .element .card .what span {
+    font-size: 18px;
+    margin-bottom: 15px;
+    color: #545454;
+}
+.cust .element .card .what .bar {
+    text-transform: capitalize;
+    font-size: 14px;
+}
+.cust .element .card .what .bar a {
+    text-decoration: none;
+    color: #2a2a2a;
+    transition: .2s ease-in;
+}
+.cust .element .card .what .bar a:hover {
+    color: #e67118;
+}
+/* Work Section */
+.work {
+    background: #fcf2eb;
+}
+.work .element {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 2fr));
+}
+.work .element .vendor {
+    align-content: center;
+    /* border: 1px solid red; */
+    margin-left: 120px;
+}
+.work .element .vendor h2 {
+    font-size: 40px;
+    color: #2a2a2a;
+    margin-bottom: 12px;
+    width: 550px;
+}
+.work .element .vendor p {
+    color: #656565;
+    font-size: 18px;
+    margin-bottom: 40px;
+    width: 650px;
+    line-height: 1.5;
+}
+.work .element .vendor a {
+    text-transform: capitalize;
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    background: #e67118;
+    padding: 17px 35px 16px 33px;
+    border: none;
+    border-radius: 40px;
+    font-weight: 400;
+}
+.work .element .vendor a i {
+    transition: .3s ease-in;
+} 
+.work .element .vendor a:hover i {
+    margin-left: 3px;
+}
+.work .element .belbg img {
+    width: 76%;
+    height: 100vh;
+    position: relative;
+    margin-left: 160px;
+}
+.work .element .belbg .circ {
+    height: 150px;
+    width: 150px;
+    background-color: #ffffff5e;
+    border-radius: 50%;
+    align-content: center;
+    position: absolute;
+    margin-top: -350px;
+    margin-left: 330px;
+}
+.work .element .belbg .vid {
+    height: 105px;
+    width: 105px;
+    background-color: #fff;
+    border-radius: 50%;
+    justify-self: center;
+    align-content: center;
+    text-align: center;
+    transition: .2s ease-in;
+    margin-left: 6px;
+}
+.work .element .belbg .vid i {
+    color: #e67118;
+}
+.work .element .belbg .circ:hover .vid {
+    background-color: #e67118;
+    
+}
+.work .element .belbg .circ:hover i {
+    color: #fff;
+}
+/* Help Section */
+.help {
+    background-color: #1a1a1a;
+    padding: 80px 0px;
+}
+.help .element {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 2fr));
+    
+}
+.help .element .need h1 {
+    color: #fff;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+.help .element .need p {
+    color: #dedede;
+    font-size: 18px;
+    width: 80%;
+}
+.help .element a {
+    margin-left: 320px;
+    align-self: center;
+    text-transform: capitalize;
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    background-color: #e67118;
+    padding: 17px 15px 16px 33px;
+    border: none;
+    border-radius: 40px;
+}
+.help .element a i {
+    transition: .3s ease-in;
+} 
+.help .element a:hover i {
+    margin-left: 3px;
+}
+.footer {
+    background-color: #f2f4f8;
+    padding-top: 99px;
+    height: 490px;
+}
+.footer .element {
+    display: flex;
+    margin-bottom: 170px;
+}
+.footer .element .duis a img {
+    margin-bottom: 35px;    
+}
+.footer .element .duis p {
+    font-size: 16px;
+    color: #5E5E5E;
+    line-height: 1.8;
+    margin-bottom: 21px;
+    font-weight: 500;
+    width: 50%;
+}
+.footer .element .duis h2 {
+    margin-bottom: 18px;
+}
+.footer .element .duis h2 a {
+    text-decoration: none;
+    color: #e67118;
+    font-size: 24px;
+    font-weight: 600;
+}
+.footer .element .duis h2 a:hover {
+    text-decoration: underline;
+}
+.footer .element .duis h6 {
+    margin-bottom: 20px;
+    transition: 1s ease-in;
+}
+.footer .element .duis h6 a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-size: 14px;
+    margin-bottom: 5px;
+    font-weight: 400;
+    transition: 1s ease-in;
+}
+.footer .element .duis h6 a:hover {
+    text-decoration: underline;
+}
+.footer .element .duis .sym a {
+    text-decoration: none;
+    color: #bcbcbc;
+}
+.footer .element .duis .sym a i {
+    margin-right: 6px;
+}
+.footer .element .duis .sym a i:hover {
+    transform: rotateY(180deg);
+    transition: .5s ease-in-out;
+}
+.footer .element .the {
+    display: flex;
+}
+.footer .element .the .navi {
+    margin-left: -130px;
+}
+.footer .element .the .serv {
+    margin-left: 80px;
+    width: 30%;
+}
+.footer .element .the .sub {
+    margin-left: 50px;
+}
+.footer .element .the h3 {
+    font-size: 20px;
+    color: #1a1a1a;
+    margin-bottom: 40px;
+}
+.footer .element .the ul li {
+    list-style: none;
+    margin-bottom: 15px;
+}
+.footer .element .the ul li a {
+    color: #5E5E5E;
+    font-size: 16px;
+    text-decoration: none;
+}
+.footer .element .the ul li a:hover {
+    text-decoration: underline;
+}
+.footer .element .the .sub p {
+    color: #5E5E5E;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+.footer .element .the .sub input {
+    padding: 20px 23px;
+    border: 1px solid #e67118;
+    border-radius: 40px;
+    width: 250px;
+    margin-right: 10px;
+    outline: none;
+    position: relative;
+}
+.footer .element .the .sub input::placeholder {
+    color: #444343;
+    font-size: 15px;
+}
+.footer .element .the .sub .rad i {
+    position: absolute;
+    margin-top: 20px;
+    margin-left: -50px;
+    color: #e67118;
+}
+.footer .down {
+    margin-bottom: 15px;
+}
+.footer .down p {
+    font-size: 14px;
+    color: #5E5E5E;
+    text-align: center;
+}
+.footer .down p i {
+    color: #e67118;
+}
+.footer .down p a {
+    text-decoration: none;
+    color: #e67118;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* tablet view */
+@media screen and (max-width: 1000px) {
+    .container {
+        margin: 0px 20px;
+    }
+    .topbar {
+        padding: 30px 0px;
+    }
+    .topbar .element .nav .lf ul {
+        background-color: #4c4c4c;
+        margin-top: 90px;
+        left: 0px;
+        position: absolute;
+    }
+    .topbar .element .nav .lf ul li a {
+        margin-top: 25px;
+        color: #fff; 
+    } 
+    .topbar .element .nav .lf ul li a:hover {
+        background-color: #ccc;
+        color: #222;
+    } 
+    .topbar .element .nav .lf ul a:hover::before {
+        display: none;
+    }
+    .topbar .element .nav .toggle {
+        display: block;
+        left: 0px;
+        top: 15px;
+    }
+    .topbar .element .nav .lf ul {
+        display: none;
+    }
+    .topbar .element .nav .lf ul.kingsley {
+        display: block;
+        width: 100%;
+    }
+    .topbar .element .logo {
+        display: none;
+    }
+    .topbar .element .but {
+        display: none;
+    }
+    .topbar .element .rt {
+        position: absolute;
+        margin-left: -10px;
+    }
+    .topbar .element .rt .drop {
+        z-index: 1;
+    }
+    /* Background Section */
+    .bg {
+        background-position: center;
+    }
+    .bg .text h3 {
+        width: min(640px, 100%);
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        font-size: 36px;
+        margin-top: -130px;
+    }
+    .bg .text a {
+        margin-top: 40px;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    /* Project Section */
+    .project .element {
+        display: block;
+        padding: 70px 0px;
+    }
+    .project .element .numbers h4 {
+        font-size: 25px;
+        font-weight: 600;
+        margin-top: 0px;
+    }
+    .project .element .numbers .high {
+        display: block;
+        width: 100%;
+    }
+    .project .element .numbers .high .success {
+        margin-top: 20px;
+    }
+    .project .element .numbers .high .success2 {
+        margin-top: 50px;
+    }
+    /* Design Section */
+    .design {
+        padding: 460px 0px;
+    }
+    .design .element {
+        display: block;
+        margin-top: -100px;
+    }
+    .design .element .left {
+        margin-top: -40px;
+        position: absolute;
+    }
+    .design .element .left h3 {
+        margin-top: -290px;
+        font-size: 38px;
+        width: 95%;
+    }
+    .design .element .right img {
+        margin-top: 80px;
+        width: 445px;
+    }
+    /* Technology Section */
+    .technology .element h3 {
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.5;
+        margin-top: -60px;
+    }
+    .technology .element .image {
+        margin-top: 110px;
+    }
+    /* Personal Section */
+    .personal {
+        padding-bottom: 40px;
+    }
+    .personal .element {
+        display: block;
+    }
+    .personal .element .left img {
+        width: 100%;
+    }
+    .personal .element .right {
+        margin: 0px -55px;
+    }
+    .personal .element .right h3 {
+        font-size: 28px;
+    }
+    .personal .element .right p {
+        width: 90%;
+    }
+    /* Interior Section */
+    .interior .element h2 {
+        font-size: 28px;
+    }
+    /* Cust Section */
+    .cust .element .ang {
+        display: none;
+    }
+    .cust .element h2 {
+        font-size: 23px;
+    }
+    .cust .element .card .bril,
+    .cust .element .card .will,
+    .cust .element .card .what {
+        width: 100%;
+        margin-bottom: 20px;
+        margin-left: -30px;
+        /* margin-left: 0; */
+    }
+    /* Work Section */
+    .work {
+        padding-top: 150px;
+    }
+    .work .element {
+        /* margin-left: 0; */
+    }
+    .work .element .vendor {
+        margin-left: 20px;
+    }
+    .work .element .vendor h2 {
+        font-size: 26px;
+        width: 100%;
+        margin-top: -110px;
+    }
+    .work .element .vendor p {
+        width: 99%;
+        margin-top: 5px;
+        margin-bottom: 50px;
+    }
+    .work .element .belbg {
+        margin-top: 80px;
+    }
+    .work .element .belbg img {
+        height: 50vh;
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: -4px;
+    }
+    .work .element .belbg .circ {
+        left: 50%;
+        margin-top: 270px;
+        /* position: absolute; */
+        /* transform: translate(-50%, -50%); */
+        /* margin: 0; */
+    }
+    /* Help Section */
+    .help .element {
+        display: block;
+    }
+    .help .element .need {
+        margin-bottom: 60px;
+    }
+    .help .element .need p {
+        width: 100%;
+    }
+    .help .element a {
+        margin-left: 0px;
+    }
+    /* Footer Section */
+    .footer {
+        padding-bottom: 690px;
+    }
+    .footer .element {
+        display: block;
+    }
+    .footer .element .duis {
+        margin-bottom: 70px;
+    }
+    .footer .element .duis p {
+        width: 100%;
+    }
+    .footer .element .the {
+        display: block;
+    }
+    .footer .element .the .navi {
+        margin-left: 0;
+        display: block;
+        position: relative;
+        z-index: 1;
+        margin-bottom: 60px;
+    }
+    .footer .element .the .serv {
+        margin-left: 0;
+        margin-bottom: 60px;
+    }
+    .footer .element .the .sub {
+        margin-left: 0;
+    }
+    .footer .element .the .sub .rad input {
+        width: 90%;
+    }
+    .footer .element .the .sub .rad i {
+        display: block;
+        margin-left: 410px;
+        margin-top: -35px;
+    }
+    .footer .down p {
+        margin-top: -70px;
+    }
+}
